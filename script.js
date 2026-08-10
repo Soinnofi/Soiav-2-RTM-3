@@ -6099,3 +6099,96 @@ function toggleFlashlight() {
         showNotification('Фонарик', 'Выключен');
     }
 }
+// ================== ECLIPSE 2026 TIMER ==================
+
+function updateEclipseTimer() {
+    const targetDate = new Date('2026-08-12T15:34:00Z');
+    const now = new Date();
+    const diff = targetDate - now;
+    
+    if (diff <= 0) {
+        const els = ['eclipseDays', 'eclipseHours', 'eclipseMinutes', 'eclipseSeconds'];
+        els.forEach(id => { const el = document.getElementById(id); if(el) el.textContent = '00'; });
+        return;
+    }
+    
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+    
+    const map = {
+        eclipseDays: String(days).padStart(2, '0'),
+        eclipseHours: String(hours).padStart(2, '0'),
+        eclipseMinutes: String(minutes).padStart(2, '0'),
+        eclipseSeconds: String(seconds).padStart(2, '0')
+    };
+    
+    Object.keys(map).forEach(id => {
+        const el = document.getElementById(id);
+        if(el) el.textContent = map[id];
+    });
+}
+
+function setEclipseUserName() {
+    const el = document.getElementById('eclipseUserName');
+    if(el) {
+        el.textContent = localStorage.getItem('soiav-username') || 'Пользователь';
+    }
+}
+
+// Наблюдатель за открытием окна
+document.addEventListener('DOMContentLoaded', function() {
+    const eclipseWindow = document.getElementById('eclipse2026');
+    if(eclipseWindow) {
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if(mutation.target.id === 'eclipse2026' && mutation.target.classList.contains('active')) {
+                    setEclipseUserName();
+                    updateEclipseTimer();
+                    if(window.eclipseInterval) clearInterval(window.eclipseInterval);
+                    window.eclipseInterval = setInterval(updateEclipseTimer, 1000);
+                }
+            });
+        });
+        observer.observe(eclipseWindow, { attributes: true, attributeFilter: ['class'] });
+    }
+});
+
+// ================== ПЛАВНАЯ АНИМАЦИЯ ПУСК ==================
+
+// Заменяем toggleStartMenu
+const originalToggleStartMenu = toggleStartMenu;
+toggleStartMenu = function() {
+    const startMenu = document.getElementById('startMenu');
+    
+    if(startMenu.classList.contains('active')) {
+        startMenu.classList.remove('active');
+        startMenu.classList.add('closing');
+        setTimeout(() => {
+            startMenu.classList.remove('closing');
+            startMenu.style.display = 'none';
+        }, 350);
+    } else {
+        startMenu.style.display = 'block';
+        startMenu.classList.remove('closing');
+        requestAnimationFrame(() => {
+            startMenu.classList.add('active');
+        });
+    }
+};
+
+// Обновляем закрытие при клике вне
+document.addEventListener('click', function(e) {
+    if(!e.target.closest('.start-btn') && !e.target.closest('.start-menu')) {
+        const startMenu = document.getElementById('startMenu');
+        if(startMenu && startMenu.classList.contains('active')) {
+            startMenu.classList.remove('active');
+            startMenu.classList.add('closing');
+            setTimeout(() => {
+                startMenu.classList.remove('closing');
+                startMenu.style.display = 'none';
+            }, 350);
+        }
+    }
+});
