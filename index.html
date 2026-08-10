@@ -1049,5 +1049,118 @@
         </div>
     </div>
 </div>
+<!-- ================== ПРИЛОЖЕНИЕ 12 AUGUST 2026 ================== -->
+
+<!-- Иконка на рабочем столе -->
+<div class="desktop-icon" data-app="eclipse2026" onclick="openApp('eclipse2026')" style="position: absolute; top: 20px; left: 100px;">
+    <i class="fas fa-sun" style="font-size: 32px; color: #ff6b35;"></i>
+    <span>12 August 2026</span>
+</div>
+
+<!-- Окно приложения -->
+<div class="window" id="eclipse2026">
+    <div class="window-header">
+        <span><i class="fas fa-sun" style="margin-right:8px;color:#ffd93d;"></i> 12 August 2026</span>
+        <div class="window-controls">
+            <button class="window-control" onclick="minimizeWindow('eclipse2026')">–</button>
+            <button class="window-control" onclick="maximizeWindow('eclipse2026')">□</button>
+            <button class="window-control" onclick="closeWindow('eclipse2026')">×</button>
+        </div>
+    </div>
+    <div class="window-content eclipse-content">
+        
+        <!-- Приветствие -->
+        <div class="eclipse-greeting">
+            <div class="label">☀️ Полное солнечное затмение</div>
+            <h1>12 августа 2026</h1>
+            <div class="user">Добро пожаловать, <span id="eclipseUserName">Пользователь</span>!</div>
+        </div>
+
+        <!-- Таймер -->
+        <div class="eclipse-timer">
+            <div class="label">⏳ До затмения осталось</div>
+            <div class="eclipse-timer-grid">
+                <div class="eclipse-timer-item">
+                    <div class="value days" id="eclipseDays">00</div>
+                    <div class="sub">Дней</div>
+                </div>
+                <div class="eclipse-timer-item">
+                    <div class="value hours" id="eclipseHours">00</div>
+                    <div class="sub">Часов</div>
+                </div>
+                <div class="eclipse-timer-item">
+                    <div class="value minutes" id="eclipseMinutes">00</div>
+                    <div class="sub">Минут</div>
+                </div>
+                <div class="eclipse-timer-item">
+                    <div class="value seconds" id="eclipseSeconds">00</div>
+                    <div class="sub">Секунд</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Инфо -->
+        <div class="eclipse-info">
+            <div class="eclipse-info-item">
+                <div class="lbl">Начало частной фазы</div>
+                <div class="val orange">15:34 UTC</div>
+            </div>
+            <div class="eclipse-info-item">
+                <div class="lbl">Максимум затмения</div>
+                <div class="val gold">17:46 UTC</div>
+            </div>
+            <div class="eclipse-info-item">
+                <div class="lbl">Длительность полной фазы</div>
+                <div class="val red">~1 мин 1 сек</div>
+            </div>
+            <div class="eclipse-info-item">
+                <div class="lbl">Конец частной фазы</div>
+                <div class="val orange">19:57 UTC</div>
+            </div>
+        </div>
+
+        <!-- Города -->
+        <div class="eclipse-cities">
+            <div class="eclipse-city reykjavik">
+                <div class="head">
+                    <span class="flag">🇮🇸</span>
+                    <span class="name">Рейкьявик</span>
+                    <span class="badge total">Полное</span>
+                </div>
+                <div class="details">
+                    Начало: <span class="hl">16:47</span> · Макс: <span class="hl">17:48:49</span><br>
+                    Длительность: <span class="hl">~1 мин</span>
+                </div>
+            </div>
+            <div class="eclipse-city madrid">
+                <div class="head">
+                    <span class="flag">🇪🇸</span>
+                    <span class="name">Мадрид</span>
+                    <span class="badge partial">99.9%</span>
+                </div>
+                <div class="details">
+                    Начало: <span class="hl">19:36</span> · Макс: <span class="hl">20:32</span><br>
+                    Заход: <span class="hl">21:16</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="eclipse-buttons">
+            <a href="https://www.youtube.com/live/DtjbfQtqlsY?is=e8XoA_72QwMO8jq1" target="_blank" class="eclipse-btn youtube">
+                <i class="fab fa-youtube"></i> Смотреть LIVE на YouTube
+            </a>
+            <a href="https://www.timeanddate.com/eclipse/solar/2026-august-12" target="_blank" class="eclipse-btn timeanddate">
+                <i class="fas fa-globe"></i> Подробнее на TimeAndDate
+            </a>
+        </div>
+
+        <!-- Футер -->
+        <div class="eclipse-footer">
+            ⚡ Полоса тотальности: Исландия, Испания, Португалия
+        </div>
+
+    </div>
+</div>
 </body>
 </html>
