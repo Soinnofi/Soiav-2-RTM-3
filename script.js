@@ -1387,9 +1387,9 @@ function loadSettingsContent(categoryId) {
                             <i class="fas fa-star"></i>
                         </div>
                         <h2 style="color: var(--accent-color); margin-bottom: 10px;">Soiav 2 RTM</h2>
-                        <p style="color: var(--text-secondary); margin-bottom: 20px;">build 6002</p>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">build 6032</p>
                         <div style="line-height: 2; text-align: left;">
-                            <p><strong>Версия:</strong> 2.0.6002</p>
+                            <p><strong>Версия:</strong> 2.0.6032</p>
                             <p><strong>Сборка:</strong> RTM</p>
                             <p><strong>Дата выпуска:</strong> Май 2026</p>
                             <p><strong>Разработчик:</strong> Soiav Systems</p>
